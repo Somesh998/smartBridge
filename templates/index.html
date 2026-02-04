@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rising Waters - Flood Prediction</title>
+<form method="POST">
+<style>
+
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(120deg,#2980b9,#6dd5fa);
+    color:white;
+}
+
+/* Navbar */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    padding:20px 60px;
+    background:rgba(0,0,0,0.2);
+}
+
+.container{
+    height:85vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+}
+
+/* Card */
+.card{
+    background:white;
+    color:black;
+    padding:40px;
+    border-radius:15px;
+    width:420px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:6px;
+    border:1px solid gray;
+}
+
+/* Button */
+.btn{
+    padding:12px 25px;
+    border:none;
+    border-radius:8px;
+    background:#ffcc00;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:black;
+    color:white;
+}
+
+/* Result */
+.result-box{
+    margin-top:20px;
+    padding:20px;
+    border-radius:12px;
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2>🌊 Rising Waters</h2>
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Flood Prediction System</h2>
+
+<form method="POST">
+
+<input name="temp" placeholder="Temperature" required>
+<input name="humidity" placeholder="Humidity" required>
+<input name="cloud" placeholder="Cloud Cover" required>
+<input name="annual" placeholder="Annual Rainfall" required>
+<input name="janfeb" placeholder="Jan-Feb Rainfall" required>
+<input name="marmay" placeholder="Mar-May Rainfall" required>
+<input name="junsep" placeholder="Jun-Sep Rainfall" required>
+<input name="octdec" placeholder="Oct-Dec Rainfall" required>
+<input name="avgjune" placeholder="Average June Rainfall" required>
+<input name="sub" placeholder="Subdivision" required>
+
+<br>
+
+<button class="btn">Predict Flood</button>
+
+</form>
+
+{% if prediction %}
+
+<div class="result-box"
+     style="background:{{ 'red' if prediction=='Flood Risk Detected!' else 'green' }};
+            color:white;">
+
+    Prediction: {{prediction}}
+
+</div>
+
+{% endif %}
+
+</div>
+</div>
+
+</body>
+</html>
